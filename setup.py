@@ -77,8 +77,6 @@ setuptools.setup(
         "console_scripts": [
             "hanabi_joint_pipe=hanabi.inference.joint_main:main",
             "hanabi_joint_analysis=hanabi.inference.joint_analysis:main",
-            "hanabi_joint_pipe_pbilby=hanabi.inference.joint_generation_pbilby:main",
-            "hanabi_joint_analysis_pbilby=hanabi.inference.joint_analysis_pbilby:main",
             "hanabi_postprocess_result=hanabi.inference.postprocessing:main",
             "hanabi_rapid_analysis=hanabi.inference.rapid.rapid_analysis:main",
         ]
@@ -87,8 +85,7 @@ setuptools.setup(
         "bilby>=2.0.1",
         "bilby_pipe>=1.0.8",
         "gwpopulation",
-        "parallel_bilby>=2.0.2",
-        "mpi4py",
+        "schwimmbad",
         "configargparse==1.4",
         "denmarf",
     ],

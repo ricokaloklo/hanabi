@@ -1,19 +1,10 @@
 import bilby
-import parallel_bilby
 import bilby_pipe
 import bilby_pipe.bilbyargparser
 from bilby_pipe.parser import StoreBoolean
 from bilby_pipe.utils import nonestr, nonefloat, noneint
 import argparse
 import logging
-from parallel_bilby.parser.generation import (
-    _add_slurm_settings_to_parser,
-    _create_reduced_bilby_pipe_parser,
-)
-from parallel_bilby.parser.shared import (
-    _add_dynesty_settings_to_parser,
-    _add_misc_settings_to_parser,
-)
 
 def purge_empty_argument_group(parser):
     non_empty_action_groups = []
@@ -64,7 +55,7 @@ def _create_base_parser(prog, prog_version):
     base_parser.add(
         "--version",
         action="version",
-        version=f"%(prog)s={prog_version}\nbilby={bilby.__version__}\nbilby_pipe={bilby_pipe.__version__}\nparallel_bilby={parallel_bilby.__version__}"
+        version=f"%(prog)s={prog_version}\nbilby={bilby.__version__}\nbilby_pipe={bilby_pipe.__version__}"
     )
 
     return base_parser
@@ -197,46 +188,6 @@ def create_joint_main_parser(prog, prog_version):
 
 def create_joint_analysis_parser(prog, prog_version):
     parser = create_joint_main_parser(prog, prog_version)
-
-    # Add new options
-    parser.add(
-        "--data-dump-files",
-        action="append",
-        help=(
-            "A list of data dump files for each trigger, "
-            "specified either by `data-dump-files=[FILE1, FILE2]` or "
-            "as command-line arguments by `--data-dump-files FILE1 --data-dump-files FILE2`"
-        )
-    )
-
-    return parser
-
-def create_joint_generation_pbilby_parser(prog, prog_version):
-    base_parser = _create_base_parser(prog, prog_version)
-    bilby_pipe_parser = _create_reduced_bilby_pipe_parser()
-    bilby_pipe_parser = _remove_arguments_from_bilby_pipe_parser_for_hanabi(
-        bilby_pipe_parser, prog
-    )
-
-    joint_generation_pbilby_parser = bilby_pipe.bilbyargparser.BilbyArgParser(
-        prog=prog,
-        ignore_unknown_config_file_keys=False,
-        allow_abbrev=False,
-        add_help=False,
-        parents=[base_parser, bilby_pipe_parser]       
-    )
-
-    joint_generation_pbilby_parser = _add_slurm_settings_to_parser(joint_generation_pbilby_parser)
-    joint_generation_pbilby_parser = _add_misc_settings_to_parser(joint_generation_pbilby_parser)
-    joint_generation_pbilby_parser = _add_dynesty_settings_to_parser(joint_generation_pbilby_parser)
-    joint_generation_pbilby_parser = _add_hanabi_settings_to_parser(joint_generation_pbilby_parser)
-
-    purge_empty_argument_group(joint_generation_pbilby_parser)
-
-    return joint_generation_pbilby_parser
-
-def create_joint_analysis_pbilby_parser(prog, prog_version):
-    parser = create_joint_generation_pbilby_parser(prog, prog_version)
 
     # Add new options
     parser.add(
