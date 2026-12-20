@@ -19,7 +19,7 @@ from .utils import _dist_marg_lookup_table_filename_template
 from .utils import compute_log_likelihood_for_theta, compute_log_joint_evidence_from_log_conditional_evidence, estimate_uncertainty
 from .utils import simulate_run_with_image_type_sampled
 from .likelihood import SingleLikelihoodWithTransformableWaveformCache
-from ..utils import ParameterSuffix, load_run_from_bilby, load_run_from_pbilby
+from ..utils import ParameterSuffix, load_run_from_bilby
 from ...lensing.likelihood import LensingJointLikelihood, LensingJointLikelihoodWithWaveformCache
 
 from ..utils import get_version_information
@@ -109,14 +109,6 @@ class RapidAnalysisInput(bilby_pipe.input.Input):
                         calibration_model=None,
                         **_disable_all_marginalization,
                     )                
-            elif PE_program == "parallel_bilby":
-                single_trigger_likelihood, priors, single_trigger_result = \
-                    load_run_from_pbilby(
-                        data_dump_file,
-                        result_file=result_file,
-                        calibration_model=None,
-                        **_disable_all_marginalization,
-                    )
             else:
                 raise ValueError("Cannot recognize/does not support the inference software {}".format(PE_program))
 
